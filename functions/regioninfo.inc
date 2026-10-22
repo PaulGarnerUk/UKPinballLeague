@@ -7,7 +7,7 @@ class RegionInfo
 	public $synonym;
 }
 
-function ValidateRegionSynonym($region = "all", $sqlConnection)
+function ValidateRegionSynonym($region, $sqlConnection)
 {
 	$info = null;
 

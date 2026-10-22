@@ -32,7 +32,7 @@ New-Item Env:/sqlpassword -Value "legacypassword"
 - **Backend**: PHP with Microsoft SQL Server
 - **Legacy Database**: MySQL (being phased out)
 - **Frontend**: Plain HTML/CSS/JavaScript with responsive design
-- **Server**: XAMPP for local development, Azure App Service for production
+- **Server**: PHP built-in web server for local development (setup in README.md), Azure App Service for production
 
 ### Application Structure
 
@@ -87,9 +87,13 @@ New-Item Env:/sqlpassword -Value "legacypassword"
 ### Database Connection Pattern
 The application uses a failover environment system controlled by the `APP_ENV` environment variable. When set to anything other than 'primary', it prefixes database connection variables to allow seamless failover.
 
-### SQL Server PHP Extensions Required
-- `php_sqlsrv_81_ts_x64.dll`
-- `php_pdo_sqlsrv_81_ts_x64.dll`
+### PHP Version and Extensions
+Targets PHP 8.5 (Azure App Service is configured for 8.5). Required extensions:
+- `php_sqlsrv_85_ts_x64.dll` - Microsoft Drivers for PHP for SQL Server 5.13.0+ (needs ODBC Driver 18 for SQL Server)
+- `mysqli` - legacy MySQL pages only
+- `openssl`
+
+PDO is not used, so `pdo_sqlsrv` is not required.
 
 ### Common Development Tasks
 - Adding new league meets: Use SQL templates in `docs/sql-queries.md`

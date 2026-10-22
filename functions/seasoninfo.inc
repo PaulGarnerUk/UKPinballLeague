@@ -8,7 +8,7 @@ class SeasonInfo
 	public $seasonName;
 }
 
-function ValidateSeasonNumber($seasonNumber = "all", $sqlConnection)
+function ValidateSeasonNumber($seasonNumber, $sqlConnection)
 {
 	$info = null;
 
