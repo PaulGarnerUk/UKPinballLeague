@@ -1,0 +1,8 @@
+CREATE TABLE [dbo].[Machine] (
+    [Id] INT IDENTITY (1, 1) NOT NULL,
+    [Name] NVARCHAR (300) NOT NULL,
+    [OpdbId] NVARCHAR (30) NULL,
+    [IpdbId] NVARCHAR (10) NULL,
+    [GuideUrl] NVARCHAR (300) NULL,
+    CONSTRAINT [PK_Machine] PRIMARY KEY CLUSTERED ([Id] ASC)
+);
